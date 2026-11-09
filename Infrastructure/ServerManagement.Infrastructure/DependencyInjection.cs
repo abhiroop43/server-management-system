@@ -27,7 +27,17 @@ public static class DependencyInjection
             (sp, options) =>
             {
                 options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
-                options.UseSqlServer(connectionString).EnableSensitiveDataLogging();
+                options
+                    .UseSqlServer(
+                        connectionString,
+                        sqlOptions =>
+                        {
+                            sqlOptions.EnableRetryOnFailure(5, TimeSpan.FromSeconds(15), null);
+
+                            sqlOptions.CommandTimeout(60);
+                        }
+                    )
+                    .EnableSensitiveDataLogging();
             }
         );
 
