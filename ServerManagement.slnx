@@ -8,7 +8,4 @@
   <Folder Name="/Infrastructure/">
     <Project Path="Infrastructure/ServerManagement.Infrastructure/ServerManagement.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/UI/">
-    <Project Path="UI/ServerManagement.UI/ServerManagement.UI.csproj" />
-  </Folder>
 </Solution>
